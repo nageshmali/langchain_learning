@@ -16,7 +16,7 @@ embeddings = HuggingFaceEmbeddings(model="sentence-transformers/all-MiniLM-L6-v2
 documents = [
     "Hello, my name is Nagesh",
     "I work in HCLTech",
-    "I will get a remote Job"
+    "I am learning langchain"
 ]
 
 document_embeddings = embeddings.embed_documents(documents)
