@@ -15,7 +15,7 @@ if not my_api_key:
 llm = ChatGroq(model=model, api_key=my_api_key)
 
 
-prompt = PromptTemplate.from_template("Tell me 5 intresting facts about {topic}.")
+prompt = PromptTemplate.from_template("Tell me 2 intresting facts about {topic} in one line.")
 
 parser = StrOutputParser()
 
@@ -24,3 +24,5 @@ chain = prompt | llm | parser
 result = chain.invoke({"topic" : "Blackhole"})
 
 print(result)
+print("############################")
+chain.get_graph().print_ascii()
