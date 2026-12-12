@@ -1,13 +1,12 @@
-from langchain_community.document_loaders import DirectoryLoader, TextLoader
+from langchain_community.document_loaders import DirectoryLoader, PyPDFLoader
 
 loader = DirectoryLoader(
     path="text_files",
-    glob="*.txt",
-    loader_cls=TextLoader
+    glob="*.pdf",
+    loader_cls=PyPDFLoader
 )
 
-documents = loader.load()
+documents = loader.lazy_load()
 
-print(len(documents))
-print(documents[0])
-print(documents[1])
+for doc in documents:
+    print(doc.page_content)
