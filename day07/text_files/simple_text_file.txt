@@ -1,0 +1,5 @@
+Hello!
+
+This is a simple text file.
+
+You can edit this file and add your own notes.
